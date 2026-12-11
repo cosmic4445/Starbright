@@ -1,0 +1,12 @@
+[Plugins]
+blurEnabled=true
+magiclampEnabled=true
+squashEnabled=false
+
+[Effect-blur]
+BlurStrength=10
+NoiseStrength=3
+
+[org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze

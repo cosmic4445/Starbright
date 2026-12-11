@@ -1,0 +1,32 @@
+---
+componentName: starbright
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName: Starbright
+    shortProductName: Starbright
+    version: "0.1"
+    shortVersion: "0.1"
+    versionedName: Starbright 0.1
+    shortVersionedName: Starbright 0.1
+    bootloaderEntryName: debian
+
+images:
+    productLogo: "logo.png"
+    productIcon: "logo.png"
+    productWelcome: "welcome.png"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+    SidebarBackground: "#0b2428"
+    SidebarText: "#e6f8f7"
+    SidebarTextCurrent: "#0b2428"
+    SidebarBackgroundCurrent: "#5eead4"

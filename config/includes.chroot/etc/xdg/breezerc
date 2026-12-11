@@ -1,0 +1,6 @@
+[Common]
+ShadowSize=ShadowLarge
+OutlineIntensity=OutlineOff
+
+[Windows]
+DrawTitleBarSeparator=false

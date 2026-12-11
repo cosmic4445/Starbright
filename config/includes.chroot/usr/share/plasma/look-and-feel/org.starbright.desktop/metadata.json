@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [{ "Name": "Starbright" }],
+    "Description": "White and teal, soft glass and lively motion",
+    "Id": "org.starbright.desktop",
+    "License": "GPL-2.0+",
+    "Name": "Starbright",
+    "Version": "0.1"
+  },
+  "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,13 @@
+[Default Applications]
+application/x-ms-dos-executable=starbright-run-exe.desktop
+application/vnd.microsoft.portable-executable=starbright-run-exe.desktop
+application/x-msdownload=starbright-run-exe.desktop
+application/x-msi=starbright-run-exe.desktop
+application/x-ms-shortcut=starbright-run-exe.desktop
+
+[Added Associations]
+application/x-ms-dos-executable=starbright-run-exe.desktop
+application/vnd.microsoft.portable-executable=starbright-run-exe.desktop
+application/x-msdownload=starbright-run-exe.desktop
+application/x-msi=starbright-run-exe.desktop
+application/x-ms-shortcut=starbright-run-exe.desktop

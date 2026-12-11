@@ -1,0 +1,49 @@
+#!/bin/sh
+set -e
+export DEBIAN_FRONTEND=noninteractive
+
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends wine32:i386 || true
+
+for p in kwrite kcalc kde-spectacle spectacle plymouth-label fastfetch winetricks partitionmanager; do
+	apt-get install -y "$p" || true
+done
+
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+
+sed -i -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Starbright 0.1"/' -e 's/^NAME=.*/NAME="Starbright"/' /usr/lib/os-release
+if ! grep -q '^LOGO=' /usr/lib/os-release; then
+	echo 'LOGO=starbright-logo' >> /usr/lib/os-release
+fi
+printf 'Starbright 0.1 \\n \\l\n\n' > /etc/issue
+
+if [ -f /etc/calamares/settings.conf ]; then
+	sed -i 's/^branding:.*/branding: starbright/' /etc/calamares/settings.conf
+fi
+
+installer=/usr/share/applications/install-debian.desktop
+if [ -f "$installer" ]; then
+	sed -i -e '/^Name\[/d' -e '/^GenericName\[/d' -e '/^Comment\[/d' \
+		-e 's/^Name=.*/Name=Install Starbright/' -e 's/^Icon=.*/Icon=starbright-install/' "$installer"
+fi
+
+wall=/usr/share/wallpapers/Starbright/contents/images/3840x2160.jpg
+for theme in breeze debian-breeze; do
+	if [ -d "/usr/share/sddm/themes/$theme" ]; then
+		printf '[General]\nbackground=%s\ntype=image\n' "$wall" > "/usr/share/sddm/themes/$theme/theme.conf.user"
+	fi
+done
+if [ -d /usr/share/sddm/themes/breeze ]; then
+	mkdir -p /etc/sddm.conf.d
+	printf '[Theme]\nCurrent=breeze\n' > /etc/sddm.conf.d/10-starbright.conf
+fi
+
+plymouth-set-default-theme starbright || true
+update-initramfs -u -k all || true
+
+fc-cache -f
+for dir in /usr/share/icons/Starbright /usr/share/icons/hicolor; do
+	gtk-update-icon-cache -f "$dir" 2>/dev/null || true
+done
+update-desktop-database -q 2>/dev/null || true

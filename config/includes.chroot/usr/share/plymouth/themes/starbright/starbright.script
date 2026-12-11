@@ -1,0 +1,57 @@
+Window.SetBackgroundTopColor(0.016, 0.086, 0.102);
+Window.SetBackgroundBottomColor(0.039, 0.196, 0.212);
+
+star_image = Image("star.png");
+glow_image = Image("glow.png");
+star = Sprite();
+glow = Sprite(glow_image);
+
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+glow.SetPosition(cx - glow_image.GetWidth() / 2, cy - glow_image.GetHeight() / 2, 1);
+
+t = 0;
+
+fun refresh_callback ()
+{
+    t = t + 1;
+    pulse = Math.Sin(t / 18);
+    size = star_image.GetWidth() * (1 + pulse * 0.06);
+    frame = star_image.Rotate(Math.Sin(t / 40) * 0.12).Scale(size, size);
+    star.SetImage(frame);
+    star.SetPosition(cx - size / 2, cy - size / 2, 2);
+    glow.SetOpacity(0.55 + pulse * 0.25);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+prompt = Sprite();
+dots = Sprite();
+
+fun display_password_callback (text, bullets)
+{
+    label = Image.Text(text, 0.9, 0.97, 0.97);
+    prompt.SetImage(label);
+    prompt.SetPosition(cx - label.GetWidth() / 2, cy + 130, 3);
+    line = " ";
+    i = 0;
+    while (i < bullets)
+    {
+        line = line + "• ";
+        i = i + 1;
+    }
+    mask = Image.Text(line, 0.18, 0.83, 0.75);
+    dots.SetImage(mask);
+    dots.SetPosition(cx - mask.GetWidth() / 2, cy + 170, 3);
+    prompt.SetOpacity(1);
+    dots.SetOpacity(1);
+}
+
+fun display_normal_callback ()
+{
+    prompt.SetOpacity(0);
+    dots.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+Plymouth.SetDisplayNormalFunction(display_normal_callback);

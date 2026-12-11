@@ -1,0 +1,9 @@
+{
+  "logo": {
+    "source": "/usr/share/starbright/logo.txt",
+    "color": { "1": "cyan" },
+    "padding": { "right": 3 }
+  },
+  "display": { "color": { "keys": "cyan" } },
+  "modules": ["title", "separator", "os", "kernel", "uptime", "packages", "shell", "de", "wm", "terminal", "cpu", "gpu", "memory", "disk", "break", "colors"]
+}

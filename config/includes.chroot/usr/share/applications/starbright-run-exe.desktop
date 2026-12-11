@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Windows App Launcher
+Comment=Run Windows programs with Wine
+Exec=wine start /unix %f
+Icon=starbright-wine
+Terminal=false
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/vnd.microsoft.portable-executable;application/x-msdownload;application/x-msi;application/x-ms-shortcut;
